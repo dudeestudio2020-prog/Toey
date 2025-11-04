@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">\>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลอยกระทงออนไลน์กับจ้วดจ้าด สตูดิโอ</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(to top, #020d1f, #0e2745);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    h2 {
+      text-align: center;
+      color: #ffc864;
+      font-weight: normal;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+    button {
+      margin-top: 14px;
+      background: linear-gradient(90deg, #ffcc33, #ff9933);
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .water {
+      position: relative;
+      background: linear-gradient(to top, #013, #025);
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .moon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 2rem;
+    }
+    .krathong {
+      position: absolute;
+      bottom: 10px;
+      font-size: 2rem;
+      animation: floatAcross 20s linear forwards, bob 3s ease-in-out infinite;
+    }
+    @keyframes floatAcross {
+      from { left: -60px; }
+      to { left: 100%; }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    ul { list-style: none; padding: 0; }
+    li {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 4px;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🪷 ลอยกระทงออนไลน์ จ้วดจ้าด สตูดิโอ 🪷</h1>
+    <h2>กับศิลปินในค่ายของเรา 🎤</h2>
+
+    <form id="krathongForm">
+      <label for="name">ชื่อเล่น</label>
+      <input id="name" placeholder/>
+
+      <label for="wish">คำอธิษฐาน</label>
+      <textarea id="wish" rows="3" placeholder="ขอให้ปีนี้มีแต่สิ่งดี ๆ เข้ามา..."></textarea>
+
+      <label for="artist">อยากลอยกับศิลปินในค่าย</label>
+      <select id="artist">
+        <option value="">-- เลือกศิลปินในค่าย --</option>
+        <option>ไพบูลย์ แสงเดือน</option>
+        <option>ท๊อป พสุพัจจ์</option>
+        <option>สตางค์ พรธิดา</option>
+        <option>อุ๋มอิ๋ม อธิชา</option>
+        <option>บราว ป้ายแดง</option>
+        <option>กัสจัง ธนา</option>
+        <option>ทุกศิลปินในค่าย</option>
+      </select>
+
+      <label for="emoji">เลือกกระทงของคุณ</label>
+      <select id="emoji">
+        <option>🪷</option>
+        <option>🏮</option>
+        <option>🌸🪷</option>
+        <option>🕯️🪷</option>
+        <option>💖🪷</option>
+        <option>🍃🪷</option>
+      </select>
+
+      <button type="submit">💦 กดลอยกระทงเลย</button>
+    </form>
+
+    <div class="water" id="waterArea">
+      <div class="moon">🌕</div>
+    </div>
+
+    <h3>📜 คำอธิษฐานจากเพื่อน ๆ</h3>
+    <ul id="wishesList"></ul>
+  </div>
+
+  <script>
+    const form = document.getElementById('krathongForm');
+    const waterArea = document.getElementById('waterArea');
+    const wishesList = document.getElementById('wishesList');
+
+    function floatKrathong(emoji) {
+      const el = document.createElement('div');
+      el.className = 'krathong';
+      el.textContent = emoji;
+      const bottom = Math.random() * 120 + 10;
+      const duration = Math.random() * 10 + 15;
+      el.style.bottom = `${bottom}px`;
+      el.style.animationDuration = `${duration}s, 3s`;
+      waterArea.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim() || 'ผู้ไม่ประสงค์ออกนาม';
+      const wish = document.getElementById('wish').value.trim();
+      const artist = document.getElementById('artist').value;
+      const emoji = document.getElementById('emoji').value;
+
+      floatKrathong(emoji);
+
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${emoji} ${name}</strong>: ${wish || '-'}<br><span class="meta">ลอยกับ: ${artist || '-'} • ${new Date().toLocaleString('th-TH')}</span>`;
+      wishesList.prepend(li);
+
+      document.getElementById('wish').value = '';
+    });
+
+    // ทดสอบให้เห็นกระทงตั้งแต่เปิดหน้า
+    floatKrathong('🪷');
+  </script>
+</body>
+</html>
